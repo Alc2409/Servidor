@@ -21,6 +21,7 @@ import { selectionCheckbox, tabScrollLeft, tabsTail } from './lib/touch.js';
 
 const HAZE = { violet: '124,58,237', teal: '20,184,166', rose: '225,29,72' };
 const FRAME_MS = 1000 / 30;
+const TELE_FRAME_MS = 1000 / 12;
 
 const sky = {
     stars: [], raf: 0, last: 0, w: 0, h: 0, dpr: 1, haze: null, stage: null, settings: null,
@@ -710,7 +711,7 @@ function fillDeck() {
 function fitTele() {
     const c = tele.canvas;
     tele.w = c.clientWidth;
-    tele.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    tele.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     // In the deck the pane is stretched by the grid and the canvas takes the
     // pane's spare height (CSS flex); elsewhere it keeps its own proportion.
     const deck = getComputedStyle(c).flexGrow === '1';
@@ -748,11 +749,9 @@ function drawGauge(ctx, cx, cy, r, key, name, mono, ui) {
         g.addColorStop(0, accent);
         g.addColorStop(1, colour);
         ctx.strokeStyle = g;
-        if (isDark()) { ctx.shadowColor = colour; ctx.shadowBlur = 12; }
         ctx.beginPath();
         ctx.arc(cx, cy, r, GAUGE_START, gaugeAngle(f));
         ctx.stroke();
-        ctx.shadowBlur = 0;
         // Head.
         const a = gaugeAngle(f);
         ctx.fillStyle = css('--df-ink');
@@ -819,12 +818,10 @@ function drawHorizontalGauge(ctx, x, y, w, key, name, mono, ui) {
         g.addColorStop(0, `color-mix(in oklab, ${colour} 72%, white 8%)`);
         g.addColorStop(1, colour);
         ctx.strokeStyle = g;
-        if (isDark()) { ctx.shadowColor = colour; ctx.shadowBlur = 8; }
         ctx.beginPath();
         ctx.moveTo(x0, cy);
         ctx.lineTo(x0 + (x1 - x0) * pct, cy);
         ctx.stroke();
-        ctx.shadowBlur = 0;
     }
     ctx.lineWidth = 1;
     ctx.strokeStyle = css('--df-ink-3');
@@ -904,15 +901,12 @@ function drawStream(ctx, box, now, mono, ui) {
         ctx.fill(fill);
         ctx.strokeStyle = colour;
         ctx.lineWidth = 1.75;
-        if (isDark()) { ctx.shadowColor = colour; ctx.shadowBlur = 8; }
         ctx.stroke(path);
-        ctx.shadowBlur = 0;
         // Live point.
-        const pulse = 0.5 + 0.5 * Math.sin(now / 300);
         ctx.fillStyle = colour;
-        ctx.globalAlpha = 0.25 + 0.25 * pulse;
+        ctx.globalAlpha = 0.45;
         ctx.beginPath();
-        ctx.arc(x + w, lastPt.y, 5 + pulse * 2, 0, Math.PI * 2);
+        ctx.arc(x + w, lastPt.y, 4, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
         ctx.beginPath();
@@ -952,7 +946,7 @@ function drawStream(ctx, box, now, mono, ui) {
 function drawTele(now, dt) {
     const ctx = tele.ctx;
     if (!ctx) return;
-    for (const [key] of GAUGES) tele.shown[key] = dt == null ? tele.target[key] : approach(tele.shown[key], tele.target[key], dt);
+    for (const [key] of GAUGES) tele.shown[key] = dt == null ? tele.target[key] : approach(tele.shown[key], tele.target[key], dt, 90);
     const { w, h } = tele;
     ctx.clearRect(0, 0, w, h);
     if (w < 120 || h < 120) return;
@@ -972,7 +966,7 @@ function drawTele(now, dt) {
 
 function teleLoop(ms) {
     tele.raf = requestAnimationFrame(teleLoop);
-    if (ms - tele.last < FRAME_MS) return;
+    if (ms - tele.last < TELE_FRAME_MS) return;
     const dt = tele.last ? ms - tele.last : null;
     tele.last = ms;
     if (ms - tele.read > 1000) { tele.read = ms; sample(ms); }
