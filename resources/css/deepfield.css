@@ -1999,6 +1999,33 @@ html.dark .df-confirm-stop { color: var(--df-bad); }
     .df-tele-canvas { height: 188px; }
 }
 
+
+/* Browser mobile "desktop site" commonly reports ~980px: show the full
+   telemetry pane in that intermediate viewport instead of leaving it hidden. */
+@media (min-width: 48rem) and (max-width: 79.9375rem) {
+    .df-tele {
+        display: block;
+        position: relative;
+        isolation: isolate;
+        padding: 0.85rem 1.1rem 0.75rem;
+        background: var(--df-glass);
+        border: 1px solid var(--df-glass-edge);
+        border-radius: var(--df-radius-lg);
+        box-shadow: var(--df-glass-hi), var(--df-shadow);
+    }
+    .df-tele::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+        -webkit-backdrop-filter: var(--df-blur);
+                backdrop-filter: var(--df-blur);
+    }
+    .df-tele-canvas { height: 340px; }
+}
+
 /* ---- Power switches (console header) ----------------------------
  * Pelican's Start / Restart / Stop (or Kill) button group becomes a row of
  * separate keys, no tray behind them. Each key stands proud on a 3px edge and sinks when
