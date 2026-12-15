@@ -714,9 +714,12 @@ function fitTele() {
     // In the deck the pane is stretched by the grid and the canvas takes the
     // pane's spare height (CSS flex); elsewhere it keeps its own proportion.
     const deck = getComputedStyle(c).flexGrow === '1';
-    tele.h = deck
-        ? Math.max(260, Math.round(c.clientHeight))
-        : Math.round(Math.min(340, Math.max(260, tele.w * 0.86)));
+    const compact = matchMedia('(max-width: 47.5rem)').matches;
+    tele.h = compact
+        ? 188
+        : deck
+            ? Math.max(260, Math.round(c.clientHeight))
+            : Math.round(Math.min(340, Math.max(260, tele.w * 0.86)));
     if (!deck) c.style.height = `${tele.h}px`;
     else c.style.removeProperty('height');
     c.width = Math.floor(tele.w * tele.dpr);
@@ -782,6 +785,63 @@ function drawGauge(ctx, cx, cy, r, key, name, mono, ui) {
     ctx.font = `600 10px ${ui}`;
     ctx.fillStyle = css('--df-ink-2');
     ctx.fillText(name.toUpperCase(), cx, cy + r + 4);
+}
+
+
+function drawHorizontalGauge(ctx, x, y, w, key, name, mono, ui) {
+    const f = tele.shown[key];
+    const colour = css(`--df-meter-${key}`) || css('--df-accent') || '#ff3355';
+    const track = css('--df-glass-edge') || 'rgba(128,128,128,.25)';
+    const labelW = Math.min(74, Math.max(58, w * 0.22));
+    const rightW = 42;
+    const x0 = x + labelW;
+    const x1 = x + w - rightW;
+    const cy = y + 17;
+    const pct = f == null ? null : Math.max(0, Math.min(1, f));
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.font = `600 10px ${ui}`;
+    ctx.fillStyle = css('--df-ink-2');
+    ctx.fillText(name.toUpperCase(), x, cy);
+    ctx.textAlign = 'right';
+    ctx.font = `500 12px ${mono}`;
+    ctx.fillStyle = pct == null ? css('--df-ink-3') : colour;
+    ctx.fillText(pct == null ? '—' : `${Math.round(pct * 100)}%`, x + w, cy);
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 9;
+    ctx.strokeStyle = track;
+    ctx.beginPath();
+    ctx.moveTo(x0, cy);
+    ctx.lineTo(x1, cy);
+    ctx.stroke();
+    if (pct != null && pct > 0) {
+        const g = ctx.createLinearGradient(x0, cy, x1, cy);
+        g.addColorStop(0, `color-mix(in oklab, ${colour} 72%, white 8%)`);
+        g.addColorStop(1, colour);
+        ctx.strokeStyle = g;
+        if (isDark()) { ctx.shadowColor = colour; ctx.shadowBlur = 8; }
+        ctx.beginPath();
+        ctx.moveTo(x0, cy);
+        ctx.lineTo(x0 + (x1 - x0) * pct, cy);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+    }
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = css('--df-ink-3');
+    for (const tick of [0, .5, 1]) {
+        const tx = x0 + (x1 - x0) * tick;
+        ctx.beginPath();
+        ctx.moveTo(tx, cy + 9);
+        ctx.lineTo(tx, cy + 13);
+        ctx.stroke();
+    }
+}
+
+function drawCompactTelemetry(ctx, w, h, mono, ui) {
+    const left = 4;
+    const width = w - 8;
+    const row = Math.max(43, Math.min(56, (h - 12) / 3));
+    GAUGES.forEach(([key, name], i) => drawHorizontalGauge(ctx, left, 2 + i * row, width, key, name, mono, ui));
 }
 
 function drawStream(ctx, box, now, mono, ui) {
@@ -895,11 +955,13 @@ function drawTele(now, dt) {
     for (const [key] of GAUGES) tele.shown[key] = dt == null ? tele.target[key] : approach(tele.shown[key], tele.target[key], dt);
     const { w, h } = tele;
     ctx.clearRect(0, 0, w, h);
-    // The deck is hidden below 1280px, where the canvas can measure too
-    // small to hold a gauge: nothing to draw then.
     if (w < 120 || h < 120) return;
     const mono = css('--df-font-mono') || 'monospace';
     const ui = css('--df-font-ui') || 'sans-serif';
+    if (matchMedia('(max-width: 47.5rem)').matches) {
+        drawCompactTelemetry(ctx, w, h, mono, ui);
+        return;
+    }
     const cell = w / 3;
     const r = Math.min(cell / 2 - 14, 44);
     const gy = 14 + r + 6;

@@ -70,6 +70,11 @@
     --df-ok:          var(--success-700);
     --df-warn:        var(--warning-700);
     --df-bad:         var(--danger-700);
+
+    /* High-visibility telemetry colours: distinct on dark panels and clear on phones. */
+    --df-meter-cpu:    #ff3355;
+    --df-meter-memory: #2f9bff;
+    --df-meter-disk:   #ffb000;
     --df-shadow:      0 1px 2px rgb(13 19 34 / 0.05), 0 8px 24px -16px rgb(13 19 34 / 0.18);
 
     /* Glass: every surface is a tint over a blurred sky. The blur sits on a
@@ -1965,6 +1970,33 @@ html.dark .df-confirm-stop { color: var(--df-bad); }
 .df-tele-canvas {
     display: block;
     width: 100%;
+}
+
+
+/* Compact phone telemetry: the canvas switches to three horizontal meters and
+   omits the two-minute history chart to preserve space and battery. */
+@media (max-width: 47.5rem) {
+    .df-tele {
+        display: block;
+        position: relative;
+        isolation: isolate;
+        padding: 0.75rem 0.8rem 0.55rem;
+        background: var(--df-glass);
+        border: 1px solid var(--df-glass-edge);
+        border-radius: var(--df-radius-lg);
+        box-shadow: var(--df-glass-hi), var(--df-shadow);
+    }
+    .df-tele::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+        -webkit-backdrop-filter: var(--df-blur);
+                backdrop-filter: var(--df-blur);
+    }
+    .df-tele-canvas { height: 188px; }
 }
 
 /* ---- Power switches (console header) ----------------------------
