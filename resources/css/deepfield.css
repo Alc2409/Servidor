@@ -2820,24 +2820,24 @@ body::before {
 #df-aurora, #df-nebula, #df-starfield { display: none !important; }
 
 /* Functional power colors are independent from the crimson theme accent. */
-.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Start" i], [title*="Start" i], :has(svg.icon-tabler-player-play)) {
+.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Start" i], [title*="Start" i], :has(svg[class*="player-play"])) {
     --primary-500: #16a34a;
     --primary-600: #15803d;
     --primary-700: #166534;
     background: #16a34a !important;
     color: #ffffff !important;
 }
-.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Restart" i], [title*="Restart" i], :has(svg.icon-tabler-refresh)) {
+.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Restart" i], [title*="Restart" i], :has(svg[class*="refresh"])) {
     background: #2563eb !important;
     color: #ffffff !important;
 }
-.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Stop" i], [title*="Stop" i], [aria-label*="Kill" i], [title*="Kill" i], :has(svg.icon-tabler-player-stop)) {
+.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Stop" i], [title*="Stop" i], [aria-label*="Kill" i], [title*="Kill" i], :has(svg[class*="player-stop"])) {
     background: #ff1744 !important;
     color: #ffffff !important;
 }
-.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Start" i], [title*="Start" i], :has(svg.icon-tabler-player-play)):hover { background: #15803d !important; }
-.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Restart" i], [title*="Restart" i], :has(svg.icon-tabler-refresh)):hover { background: #1d4ed8 !important; }
-.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Stop" i], [title*="Stop" i], [aria-label*="Kill" i], [title*="Kill" i], :has(svg.icon-tabler-player-stop)):hover { background: #e11d48 !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Start" i], [title*="Start" i], :has(svg[class*="player-play"])):hover { background: #15803d !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Restart" i], [title*="Restart" i], :has(svg[class*="refresh"])):hover { background: #1d4ed8 !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Stop" i], [title*="Stop" i], [aria-label*="Kill" i], [title*="Kill" i], :has(svg[class*="player-stop"])):hover { background: #e11d48 !important; }
 
 /* JavaScript marks Pelican's actual header actions; this survives localized labels and Filament color classes. */
 .fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="start"] { background: #16a34a !important; color: #fff !important; }
