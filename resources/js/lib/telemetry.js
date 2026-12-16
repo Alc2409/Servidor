@@ -10,13 +10,35 @@ const UNITS = {
 
 /* "1.5 GiB" -> bytes, "12.3 %" -> 12.3, "∞" -> Infinity; null when it is
    not a reading yet (Pelican shows a placeholder until the socket reports). */
+function parseLocalizedNumber(text) {
+    let n = String(text).replace(/[\s\u00a0]/g, '');
+    const comma = n.lastIndexOf(',');
+    const dot = n.lastIndexOf('.');
+    if (comma >= 0 && dot >= 0) {
+        // The last separator is the decimal mark; the other one is thousands.
+        if (comma > dot) n = n.replace(/\./g, '').replace(',', '.');
+        else n = n.replace(/,/g, '');
+    } else if (comma >= 0) {
+        const parts = n.split(',');
+        // A three-digit final group is normally a thousands separator.
+        n = parts.length > 2 && parts.at(-1).length === 3
+            ? parts.join('')
+            : n.replace(',', '.');
+    } else if ((n.match(/\./g) || []).length > 1) {
+        const parts = n.split('.');
+        n = parts.at(-1).length === 3 ? parts.join('') : `${parts.slice(0, -1).join('')}.${parts.at(-1)}`;
+    }
+    return Number(n);
+}
+
 export function parseAmount(text) {
-    const t = String(text ?? '').trim().replace(/,/g, '');
+    const t = String(text ?? '').trim().replace(/[\s\u00a0]/g, '');
     if (!t) return null;
     if (t === '∞') return Infinity;
-    const m = t.match(/^(-?\d+(?:\.\d+)?)\s*(%|[kmgt]?i?b)?$/i);
+    const m = t.match(/^(-?[\d.,]+)(%|[kmgt]?i?b)?$/i);
     if (!m) return null;
-    const n = parseFloat(m[1]);
+    const n = parseLocalizedNumber(m[1]);
+    if (!Number.isFinite(n)) return null;
     const unit = (m[2] || '').toLowerCase();
     if (unit === '%' || unit === '') return n;
     return UNITS[unit] != null ? n * UNITS[unit] : null;
