@@ -2846,3 +2846,23 @@ body::before {
 .fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="start"]:hover { background: #15803d !important; }
 .fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="restart"]:hover { background: #1d4ed8 !important; }
 .fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="stop"]:hover { background: #e11d48 !important; }
+
+
+/* Positional fallback for Filament/Pelican builds whose action icon has no
+   stable class and whose translated labels cannot be matched. The console
+   power group is ordered Start, Restart, Stop/Kill. */
+.fi-console-page .fi-header .fi-btn-group > .fi-btn:first-child {
+    background: #16a34a !important;
+    color: #fff !important;
+}
+.fi-console-page .fi-header .fi-btn-group > .fi-btn:nth-child(2) {
+    background: #2563eb !important;
+    color: #fff !important;
+}
+.fi-console-page .fi-header .fi-btn-group > .fi-btn:last-child {
+    background: #ff1744 !important;
+    color: #fff !important;
+}
+.fi-console-page .fi-header .fi-btn-group > .fi-btn:first-child:hover { background: #15803d !important; }
+.fi-console-page .fi-header .fi-btn-group > .fi-btn:nth-child(2):hover { background: #1d4ed8 !important; }
+.fi-console-page .fi-header .fi-btn-group > .fi-btn:last-child:hover { background: #e11d48 !important; }
