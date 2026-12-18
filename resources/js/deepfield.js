@@ -734,8 +734,8 @@ const fmtPct = (f) => (f == null ? '—' : `${Math.round(f * 100)}`);
 function drawGauge(ctx, cx, cy, r, key, name, mono, ui) {
     const f = tele.shown[key];
     const lv = level(f);
+    // Match Pelican's server-list gauges: one level colour per reading.
     const colour = css(LEVEL_VAR[lv]);
-    const accent = css('--df-accent');
     ctx.lineCap = 'round';
     // Track.
     ctx.lineWidth = 7;
@@ -745,10 +745,7 @@ function drawGauge(ctx, cx, cy, r, key, name, mono, ui) {
     ctx.stroke();
     // Value: accent into the level colour, with a soft glow in dark mode.
     if (f != null && f > 0.002) {
-        const g = ctx.createLinearGradient(cx - r, cy + r, cx + r, cy - r);
-        g.addColorStop(0, accent);
-        g.addColorStop(1, colour);
-        ctx.strokeStyle = g;
+        ctx.strokeStyle = colour;
         ctx.beginPath();
         ctx.arc(cx, cy, r, GAUGE_START, gaugeAngle(f));
         ctx.stroke();
