@@ -2963,3 +2963,27 @@ body::before {
 ):hover {
     background: #1d4ed8 !important;
 }
+
+
+/* Fine action accents: vivid trash green, yellow edit pencils, and blue save icons. */
+:is(.fi-btn, .fi-icon-btn, .fi-ac-icon-btn-action):is(
+    [aria-label*="delete" i], [title*="delete" i],
+    [aria-label*="excluir" i], [title*="excluir" i],
+    :has(svg[class*="trash"]), :has(svg[class*="trash-x"])
+) { color: #00e676 !important; }
+:is(.fi-btn, .fi-icon-btn, .fi-ac-icon-btn-action):is(
+    [aria-label*="edit" i], [title*="edit" i],
+    [aria-label*="editar" i], [title*="editar" i],
+    :has(svg[class*="pencil"]), :has(svg[class*="edit"])
+) { color: #facc15 !important; }
+:is(.fi-icon-btn, .fi-ac-icon-btn-action):is(
+    [aria-label*="save" i], [title*="save" i],
+    [aria-label*="salvar" i], [title*="salvar" i],
+    :has(svg[class*="device-floppy"]), :has(svg[class*="floppy"]),
+    :has(svg[class*="disk"])
+) {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: #2979ff !important;
+}
