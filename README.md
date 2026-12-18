@@ -1,6 +1,6 @@
-# Deepfield Crimson para Pelican Panel
+# GHOST-SERVER para Pelican Panel
 
-Edição do tema Deepfield para Pelican Panel/Laravel/Filament, publicada por `Alc2409/Temas-Pelican`.
+Edição do tema GHOST-SERVER para Pelican Panel/Laravel/Filament, publicada por `Alc2409/Temas-Pelican`.
 
 ## Identidade visual
 
