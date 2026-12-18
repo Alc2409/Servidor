@@ -2916,3 +2916,20 @@ body::before {
 /* CPU follows the GHOST-SERVER crimson signal; memory stays blue. */
 .fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:first-child .fi-wi-chart-border-color { color: #ff3355; }
 .fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:first-child .fi-wi-chart-bg-color { color: rgb(255 51 85 / 0.16); }
+
+
+/* Reference typography: a neutral panel sans, close to the source image,
+   instead of the instrument-style tracking used elsewhere in the theme. */
+.fi-console-page .fi-wi-chart,
+.fi-console-page .fi-wi-chart .fi-section,
+.fi-console-page .fi-wi-chart .fi-section-header,
+.fi-console-page .fi-wi-chart .fi-section-content {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    letter-spacing: normal;
+}
+.fi-console-page .fi-wi-chart .fi-section-header-heading {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: normal;
+}
