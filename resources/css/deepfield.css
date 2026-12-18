@@ -2933,3 +2933,33 @@ body::before {
     font-weight: 600;
     letter-spacing: normal;
 }
+
+
+/* Global action colours, independent of page, tab, viewport or language. */
+:is(.fi-btn, .fi-icon-btn, .fi-ac-icon-btn-action):is(
+    [aria-label*="delete" i], [title*="delete" i],
+    [aria-label*="excluir" i], [title*="excluir" i],
+    :has(svg[class*="trash"]), :has(svg[class*="trash-x"])
+) {
+    color: #22c55e !important;
+    --gray-600: #16a34a;
+    --danger-500: #22c55e;
+}
+:is(.fi-btn, .fi-icon-btn, .fi-ac-icon-btn-action):is(
+    [aria-label*="save" i], [title*="save" i],
+    [aria-label*="salvar" i], [title*="salvar" i],
+    :has(svg[class*="device-floppy"]), :has(svg[class*="floppy"]),
+    :has(svg[class*="disk"])
+) {
+    background: #2563eb !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+}
+:is(.fi-btn, .fi-icon-btn, .fi-ac-icon-btn-action):is(
+    [aria-label*="save" i], [title*="save" i],
+    [aria-label*="salvar" i], [title*="salvar" i],
+    :has(svg[class*="device-floppy"]), :has(svg[class*="floppy"]),
+    :has(svg[class*="disk"])
+):hover {
+    background: #1d4ed8 !important;
+}
