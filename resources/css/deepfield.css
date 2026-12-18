@@ -2866,3 +2866,48 @@ body::before {
 .fi-console-page .fi-header .fi-btn-group > .fi-btn:first-child:hover { background: #15803d !important; }
 .fi-console-page .fi-header .fi-btn-group > .fi-btn:nth-child(2):hover { background: #1d4ed8 !important; }
 .fi-console-page .fi-header .fi-btn-group > .fi-btn:last-child:hover { background: #e11d48 !important; }
+
+
+/* ---- GHOST-SERVER lower charts ---------------------------------
+ * Keep Pelican's native chart engine and data, but match the compact dark
+ * cards from the reference: quiet chrome, white headings and per-chart hues. */
+.fi-console-page .fi-wi-chart .fi-section:not(.fi-section-not-contained) {
+    background: #050505;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    box-shadow: none;
+}
+.fi-console-page .fi-wi-chart .fi-section::before,
+.fi-console-page .fi-wi-chart .fi-section::after {
+    display: none;
+}
+.fi-console-page .fi-wi-chart .fi-section-header {
+    padding: 0.9rem 1rem 0.35rem;
+    border: 0;
+}
+.fi-console-page .fi-wi-chart .fi-section-header-heading {
+    color: #f5f5f5;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.fi-console-page .fi-wi-chart .fi-section-content {
+    padding: 0.25rem 0.85rem 0.8rem;
+}
+.fi-console-page .fi-wi-chart .fi-wi-chart-border-color { color: #3b82f6; }
+.fi-console-page .fi-wi-chart .fi-wi-chart-bg-color { color: rgb(59 130 246 / 0.16); }
+.fi-console-page .fi-wi-chart .fi-wi-chart-grid-color { color: #202020; }
+.fi-console-page .fi-wi-chart .fi-wi-chart-text-color { color: #8a8a8a; }
+.fi-console-page .fi-wi-chart .fi-wi-chart-tooltip-bg-color { color: #111827; }
+.fi-console-page .fi-wi-chart .fi-wi-chart-tooltip-border-color { color: #374151; }
+.fi-console-page .fi-wi-chart .fi-wi-chart-tooltip-text-color { color: #f5f5f5; }
+/* Network and disk cards use the same order as Pelican's console widgets. */
+.fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:nth-child(3) .fi-wi-chart-border-color { color: #10b981; }
+.fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:nth-child(3) .fi-wi-chart-bg-color { color: rgb(16 185 129 / 0.18); }
+.fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:nth-child(4) .fi-wi-chart-border-color { color: #f59e0b; }
+.fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:nth-child(4) .fi-wi-chart-bg-color { color: rgb(245 158 11 / 0.16); }
+@media (max-width: 39.9375rem) {
+    .fi-console-page .fi-wi-chart .fi-section-header { padding-inline: 0.8rem; }
+    .fi-console-page .fi-wi-chart .fi-section-content { padding-inline: 0.65rem; }
+}
