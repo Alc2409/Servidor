@@ -2911,3 +2911,8 @@ body::before {
     .fi-console-page .fi-wi-chart .fi-section-header { padding-inline: 0.8rem; }
     .fi-console-page .fi-wi-chart .fi-section-content { padding-inline: 0.65rem; }
 }
+
+
+/* CPU follows the GHOST-SERVER crimson signal; memory stays blue. */
+.fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:first-child .fi-wi-chart-border-color { color: #ff3355; }
+.fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:first-child .fi-wi-chart-bg-color { color: rgb(255 51 85 / 0.16); }
