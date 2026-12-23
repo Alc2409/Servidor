@@ -72,7 +72,7 @@
     --df-bad:         var(--danger-700);
 
     /* High-visibility telemetry colours: distinct on dark panels and clear on phones. */
-    --df-meter-cpu:    #ff3355;
+    --df-meter-cpu:    #ff1744;
     --df-meter-memory: #2f9bff;
     --df-meter-disk:   #ffb000;
     --df-shadow:      0 1px 2px rgb(13 19 34 / 0.05), 0 8px 24px -16px rgb(13 19 34 / 0.18);
@@ -165,7 +165,7 @@ html.dark {
     --df-sky-grid:    rgb(135 160 215 / 0.075);
     --df-sky-major:   rgb(135 160 215 / 0.14);
     --df-sky-star:    226 233 255;
-    --df-sky-ring:    #DC143C;
+    --df-sky-ring:    #ff003c;
     --df-aurora-k:    1;
 }
 
@@ -2832,20 +2832,20 @@ body::before {
     color: #ffffff !important;
 }
 .fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Stop" i], [title*="Stop" i], [aria-label*="Kill" i], [title*="Kill" i], :has(svg[class*="player-stop"])) {
-    background: #ff1744 !important;
+    background: #ff003c !important;
     color: #ffffff !important;
 }
 .fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Start" i], [title*="Start" i], :has(svg[class*="player-play"])):hover { background: #15803d !important; }
 .fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Restart" i], [title*="Restart" i], :has(svg[class*="refresh"])):hover { background: #1d4ed8 !important; }
-.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Stop" i], [title*="Stop" i], [aria-label*="Kill" i], [title*="Kill" i], :has(svg[class*="player-stop"])):hover { background: #e11d48 !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Stop" i], [title*="Stop" i], [aria-label*="Kill" i], [title*="Kill" i], :has(svg[class*="player-stop"])):hover { background: #e60036 !important; }
 
 /* JavaScript marks Pelican's actual header actions; this survives localized labels and Filament color classes. */
 .fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="start"] { background: #16a34a !important; color: #fff !important; }
 .fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="restart"] { background: #2563eb !important; color: #fff !important; }
-.fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="stop"] { background: #ff1744 !important; color: #fff !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="stop"] { background: #ff003c !important; color: #fff !important; }
 .fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="start"]:hover { background: #15803d !important; }
 .fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="restart"]:hover { background: #1d4ed8 !important; }
-.fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="stop"]:hover { background: #e11d48 !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="stop"]:hover { background: #e60036 !important; }
 
 
 /* Positional fallback for Filament/Pelican builds whose action icon has no
@@ -2860,12 +2860,12 @@ body::before {
     color: #fff !important;
 }
 .fi-console-page .fi-header .fi-btn-group > .fi-btn:last-child {
-    background: #ff1744 !important;
+    background: #ff003c !important;
     color: #fff !important;
 }
 .fi-console-page .fi-header .fi-btn-group > .fi-btn:first-child:hover { background: #15803d !important; }
 .fi-console-page .fi-header .fi-btn-group > .fi-btn:nth-child(2):hover { background: #1d4ed8 !important; }
-.fi-console-page .fi-header .fi-btn-group > .fi-btn:last-child:hover { background: #e11d48 !important; }
+.fi-console-page .fi-header .fi-btn-group > .fi-btn:last-child:hover { background: #e60036 !important; }
 
 
 /* ---- GHOST-SERVER lower charts ---------------------------------
@@ -2914,7 +2914,7 @@ body::before {
 
 
 /* CPU follows the GHOST-SERVER crimson signal; memory stays blue. */
-.fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:first-child .fi-wi-chart-border-color { color: #ff3355; }
+.fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:first-child .fi-wi-chart-border-color { color: #ff1744; }
 .fi-console-page .fi-page-content > .fi-wi > .fi-wi-chart:first-child .fi-wi-chart-bg-color { color: rgb(255 51 85 / 0.16); }
 
 
