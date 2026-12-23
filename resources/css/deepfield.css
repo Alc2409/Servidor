@@ -2987,3 +2987,40 @@ body::before {
     box-shadow: none !important;
     color: #2979ff !important;
 }
+
+
+/* ---- Sidebar crimson icons + GHOST-SERVER wave ------------------
+ * The brand wave is a single lightweight gradient animation; navigation icons
+ * stay vivid crimson without adding canvases, filters or per-item observers. */
+.fi-sidebar .fi-sidebar-item-btn .fi-icon,
+.fi-sidebar .fi-sidebar-item-btn svg {
+    color: #ff003c !important;
+    stroke: currentColor;
+}
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-icon,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn svg {
+    color: #ff1744 !important;
+}
+.fi-sidebar-header .fi-logo,
+.fi-sidebar-header a.fi-logo,
+.fi-sidebar-header [data-slot="logo"] {
+    color: transparent !important;
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 34%, #ff003c 50%, #ffffff 66%, #ffffff 100%);
+    background-size: 240% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+            background-clip: text;
+    animation: df-brand-wave 5s ease-in-out infinite;
+}
+@keyframes df-brand-wave {
+    0%, 100% { background-position: 100% 0; }
+    50%      { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fi-sidebar-header .fi-logo,
+    .fi-sidebar-header a.fi-logo,
+    .fi-sidebar-header [data-slot="logo"] {
+        animation: none;
+        background-position: 50% 0;
+    }
+}
